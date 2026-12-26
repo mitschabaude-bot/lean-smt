@@ -44,7 +44,7 @@ theorem eq_eq_beq (x : BitVec w) (y : BitVec w) : (x = y) = x.beq y :=
 /-- Carry function for bitwise addition. -/
 def adcb' (x y c : Bool) : Bool × Bool := (x && y || Bool.xor x y && c, (Bool.xor (Bool.xor x y) c))
 
-theorem adcb_eq_adcb' : adcb = adcb' := by
+theorem adcb_eq_adcb' : Bitblast.adcb = adcb' := by
   funext x y c
   cases x <;> cases y <;> cases c <;> rfl
 
@@ -52,11 +52,11 @@ theorem adcb_eq_adcb' : adcb = adcb' := by
 def adc' (x y : BitVec w) : Bool → Bool × BitVec w :=
   iunfoldr fun (i : Fin w) c => adcb' (x.getLsbD i) (y.getLsbD i) c
 
-theorem adc_eq_adc' : @adc = @adc' := by
+theorem adc_eq_adc' : @Bitblast.adc = @adc' := by
   funext x y c
-  rw [adc, adc', adcb_eq_adcb']
+  rw [Bitblast.adc, adc', adcb_eq_adcb']
 
 theorem add_eq_adc' (x y : BitVec w) : x + y = (adc' x y false).snd := by
-  rw [add_eq_adc, adc_eq_adc']
+  rw [Bitblast.add_eq_adc, adc_eq_adc']
 
 end BitVec

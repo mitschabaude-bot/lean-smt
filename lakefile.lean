@@ -3,7 +3,7 @@ import Lake
 open Lake DSL
 
 require auto from
-  git "https://github.com/verse-lab/lean-auto.git" @ "v4.37.0-rc1-for-veil"
+  git "https://github.com/mitschabaude-bot/lean-auto.git" @ "add436b4b5e9af4bcbfa335db51ce625e0ee17d4"
 
 require cvc5 from
   git "https://github.com/verse-lab/lean-cvc5.git" @ "v4.37.0-rc1-for-veil"
@@ -12,7 +12,7 @@ require Qq from git "https://github.com/leanprover-community/quote4"
   -- The require line above differs between main and no_mathlib; the revision below is shared.
   -- This comment must stay identical on both branches: it keeps the two edits non-adjacent so
   -- git can merge version bumps from main into no_mathlib without conflict.
-  @ "v4.37.0-rc1"
+  @ "v4.38.0-rc2"
 
 package smt
 

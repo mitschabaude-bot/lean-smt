@@ -44,6 +44,7 @@ def exprToString : Expr → String
     literalToString : Literal → String
       | Literal.natVal v => toString v
       | Literal.strVal v => v
+      | Literal.byteArrayVal v => toString v
 
 /-- Count the number of occurances of the constant `c` in `e`. -/
 def countConst (e : Expr) (c : Name) : Nat :=
